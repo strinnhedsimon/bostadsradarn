@@ -1,4 +1,4 @@
-name = "lagenhetsbevakning"
+name = "bostadsradarn"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
@@ -15,6 +15,6 @@ database_id = "05d91ad0-d402-401e-9509-e61a3d8baebb"
 
 [vars]
 # Webbplatsens publika adress, används i länkar i mejlen.
-SITE_URL = "https://lagenhetsbevakning.lagenhetsbevakning.workers.dev"
+SITE_URL = "https://bostadsradarn.lagenhetsbevakning.workers.dev"
 # MAIL_FROM och BREVO_API_KEY läggs in som hemligheter (se README), inte här,
 # så att din mejladress inte hamnar i det publika repot.

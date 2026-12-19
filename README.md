@@ -68,7 +68,7 @@ npm run db:init:remote
 npm run deploy
 ```
 
-`deploy` skriver ut adressen till sidan, till exempel `https://lagenhetsbevakning.DITT-NAMN.workers.dev`.
+`deploy` skriver ut adressen till sidan, till exempel `https://bostadsradarn.DITT-NAMN.workers.dev`.
 Skriv in den som `SITE_URL` i `wrangler.toml` (den används i länkarna i mejlen) och kör `npm run deploy` igen.
 
 ### 3. Hemlig nyckel för insamlingen
