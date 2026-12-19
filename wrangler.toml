@@ -11,10 +11,10 @@ run_worker_first = ["/api/*", "/bekrafta", "/avregistrera"]
 binding = "DB"
 database_name = "bevakning"
 # Ersätts med id:t du får av `npx wrangler d1 create bevakning` (se README).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "05d91ad0-d402-401e-9509-e61a3d8baebb"
 
 [vars]
 # Webbplatsens publika adress, används i länkar i mejlen.
-SITE_URL = "http://localhost:8787"
+SITE_URL = "https://lagenhetsbevakning.lagenhetsbevakning.workers.dev"
 # MAIL_FROM och BREVO_API_KEY läggs in som hemligheter (se README), inte här,
 # så att din mejladress inte hamnar i det publika repot.
