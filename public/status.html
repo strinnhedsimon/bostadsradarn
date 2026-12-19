@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Källor och status – Bostadsradarn</title>
+  <meta name="theme-color" content="#a3122a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="status-page">
+  <header class="status-head">
+    <a href="/" class="status-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Till kartan</a>
+    <h1>Källor och status</h1>
+    <p>Varje källa hämtas automatiskt. En källa som blockerar oss pausas ett dygn och stängs av efter tre blockeringar i rad.</p>
+  </header>
+  <main class="status-main">
+    <table class="status-table">
+      <thead><tr><th>Källa</th><th>Status</th><th class="num">Lägenheter</th><th>Senast hämtad</th></tr></thead>
+      <tbody id="sources"><tr><td colspan="4">Hämtar…</td></tr></tbody>
+    </table>
+
+    <h2>Bortfiltrerade annonser <small>senaste 30 dagarna</small></h2>
+    <p class="status-note">Annonser som inte är hela lägenheter med eget kök: rum, korridorsrum, inneboende, parkering, förråd med mera. Kontrollera att inget hamnat här av misstag.</p>
+    <table class="status-table">
+      <thead><tr><th>Annons</th><th>Orsak</th><th>Källa</th></tr></thead>
+      <tbody id="rejected"></tbody>
+    </table>
+  </main>
+  <script type="module">
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const ago = (ms) => {
+      if (!ms) return 'aldrig';
+      const m = Math.round((Date.now() - ms) / 60000);
+      if (m < 1) return 'nyss';
+      if (m < 60) return `${m} min sedan`;
+      if (m < 1440) return `${Math.round(m / 60)} tim sedan`;
+      return new Date(ms).toLocaleDateString('sv-SE');
+    };
+    function badge(s) {
+      if (s.disabled) return `<span class="chip chip-off">Avstängd</span><small>${esc(s.last_error)}</small>`;
+      if (s.paused_until && s.paused_until > Date.now()) return `<span class="chip chip-warn">Blockerad, pausad</span><small>${esc(s.last_error)} · nytt försök ${new Date(s.paused_until).toLocaleString('sv-SE', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</small>`;
+      if (s.last_error) return `<span class="chip chip-warn">Fel senast</span><small>${esc(s.last_error)}</small>`;
+      return '<span class="chip chip-ok">Fungerar</span>';
+    }
+    try {
+      const d = await (await fetch('/api/status')).json();
+      const names = Object.fromEntries(d.sources.map((s) => [s.id, s.name]));
+      document.getElementById('sources').innerHTML = d.sources.length
+        ? d.sources.map((s) => `<tr><td><b>${esc(s.name)}</b></td><td class="state">${badge(s)}</td><td class="num">${s.active}</td><td>${ago(s.last_ok_at ?? s.last_run_at)}</td></tr>`).join('')
+        : '<tr><td colspan="4">Ingen insamling har körts än.</td></tr>';
+      document.getElementById('rejected').innerHTML = d.rejected.length
+        ? d.rejected.map((r) => `<tr><td>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</td><td>${esc(r.reason)}</td><td>${esc(names[r.source] ?? r.source)}</td></tr>`).join('')
+        : '<tr><td colspan="3">Inget bortfiltrerat.</td></tr>';
+    } catch {
+      document.getElementById('sources').innerHTML = '<tr><td colspan="4">Kunde inte hämta status. Ladda om sidan.</td></tr>';
+    }
+  </script>
+</body>
+</html>

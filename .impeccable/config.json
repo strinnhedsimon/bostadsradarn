@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "collector/sources/balder.js"
+        ],
+        "createdAt": "2026-12-19T19:03:51.751Z",
+        "reason": "Claude: false positive, a scraper regex that strips <img> tags from fetched HTML, not UI markup"
+      }
+    ]
+  }
+}

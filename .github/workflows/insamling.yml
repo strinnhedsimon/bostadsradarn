@@ -1,0 +1,48 @@
+# Schemalagd insamling + mejlnotiser. Gratis och obegränsat i ett publikt repo.
+# GitHub kör schemat ungefär var 15:e minut (det kan bli några minuters fördröjning).
+name: Insamling
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: insamling
+  cancel-in-progress: false
+
+permissions:
+  contents: write # behövs bara för keepalive-steget längst ned
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      API_URL: ${{ secrets.SITE_URL }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+      INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Hämta annonser
+        run: node collector/run.js
+      - name: Skicka mejlnotiser
+        run: node collector/notify.js
+
+      # GitHub pausar schemalagda körningar i repon utan commits på 60 dagar.
+      # Det här steget gör en tom commit var 50:e dag så att insamlingen fortsätter.
+      - name: Håll schemat vid liv
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 50 * 86400 )) ]; then
+            git config user.name "bostadsradarn-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keepalive för schemalagd insamling"
+            git push
+          fi

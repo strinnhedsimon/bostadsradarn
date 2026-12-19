@@ -1,0 +1,15 @@
+{
+  "name": "lagenhetsbevakning",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "db:init:local": "wrangler d1 execute bevakning --local --file schema.sql",
+    "db:init:remote": "wrangler d1 execute bevakning --remote --file schema.sql",
+    "collect": "node collector/run.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

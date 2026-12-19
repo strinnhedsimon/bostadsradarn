@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bostadsradarn – lediga lägenheter i Linköping</title>
+  <meta name="theme-color" content="#a3122a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3122a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="Område och filter">
+      <header class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
+        <div>
+          <h1>Bostadsradarn</h1>
+          <p class="brand-sub">Lediga lägenheter i Linköping</p>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Paneler">
+        <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">Lista <span class="tab-count" data-count>–</span></button>
+        <button role="tab" id="tab-filter" aria-controls="panel-filter" aria-selected="false">Filter</button>
+        <button role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="false">Bevaka</button>
+      </nav>
+
+      <section class="panel panel-filter" id="panel-filter" role="tabpanel" aria-labelledby="tab-filter">
+        <fieldset class="group">
+          <legend>Område</legend>
+          <p class="hint" id="center-label">Klicka på kartan för att flytta mittpunkten.</p>
+          <label class="range">
+            <span class="range-head"><span>Radie</span><output id="radius-out" for="radius">3 km</output></span>
+            <input type="range" id="radius" min="0.5" max="15" step="0.5" value="3">
+          </label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Typ</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="kind" value="hyresratt" checked><span>Hyresrätt</span></label>
+            <label class="check"><input type="checkbox" name="kind" value="student" checked><span>Studentbostad</span></label>
+            <label class="check"><input type="checkbox" name="kind" value="bostadsratt" checked><span>Bostadsrätt</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Månadskostnad <small>kr/mån – hyra eller avgift</small></legend>
+          <div class="pair">
+            <label><span>Min</span><input type="number" inputmode="numeric" min="0" step="500" id="minCost" placeholder="Ingen gräns"></label>
+            <label><span>Max</span><input type="number" inputmode="numeric" min="0" step="500" id="maxCost" placeholder="Ingen gräns"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Pris <small>bara bostadsrätter</small></legend>
+          <label class="single"><span>Max</span><input type="number" inputmode="numeric" min="0" step="50000" id="maxPrice" placeholder="Ingen gräns"></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Storlek <small>kvm</small></legend>
+          <div class="pair">
+            <label><span>Min</span><input type="number" inputmode="numeric" min="0" step="5" id="minSqm" placeholder="Ingen gräns"></label>
+            <label><span>Max</span><input type="number" inputmode="numeric" min="0" step="5" id="maxSqm" placeholder="Ingen gräns"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Antal rum</legend>
+          <div class="pair">
+            <label><span>Min</span><input type="number" inputmode="numeric" min="1" step="1" id="minRooms" placeholder="Ingen gräns"></label>
+            <label><span>Max</span><input type="number" inputmode="numeric" min="1" step="1" id="maxRooms" placeholder="Ingen gräns"></label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="btn-quiet" id="reset">Återställ filter</button>
+      </section>
+
+      <section class="panel panel-watch" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+        <h2>Få mejl om nya lägenheter</h2>
+        <p class="hint">Bevakningen gäller området och filtren du har valt just nu. En bevakning per mejladress: en ny ersätter den gamla.</p>
+        <p class="watch-summary" id="watch-summary"></p>
+        <form id="watch-form" novalidate>
+          <label class="single block"><span>Mejladress</span><input type="email" id="email" autocomplete="email" required placeholder="namn@exempel.se"></label>
+          <fieldset class="group">
+            <legend>Hur ofta?</legend>
+            <label class="radio"><input type="radio" name="mode" value="instant" checked><span><b>Ett mejl per ny lägenhet</b><small>Skickas inom ungefär en halvtimme från att annonsen dyker upp.</small></span></label>
+            <label class="radio"><input type="radio" name="mode" value="daily"><span><b>Daglig sammanfattning</b><small>Ett mejl varje morgon med gårdagens nya lägenheter.</small></span></label>
+          </fieldset>
+          <button type="submit" class="btn">Starta bevakning</button>
+          <p class="form-msg" id="watch-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fineprint">Vi sparar bara din mejladress, kriterierna och vilka annonser vi redan skickat. Du bekräftar via en länk i mejlet, och varje mejl har en avregistreringslänk.</p>
+      </section>
+
+      <footer class="rail-foot">
+        <a href="/status.html">Källor och status</a>
+        <span id="updated"></span>
+      </footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map" role="application" aria-label="Karta över Linköping. Klicka för att välja mittpunkt."></div>
+      <div class="map-legend" aria-hidden="true">
+        <span><i class="dot m-queue"></i>Kö</span>
+        <span><i class="dot m-first"></i>Utan kö</span>
+        <span><i class="dot m-lottery"></i>Lottning</span>
+        <span><i class="dot m-sublet"></i>Andrahand</span>
+        <span><i class="dot m-sale"></i>Till salu</span>
+        <span><i class="dot dot-new"></i>Ny sedan förra besöket</span>
+      </div>
+    </main>
+
+    <section class="list-wrap panel panel-list" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+      <div class="list-head">
+        <p class="list-count" id="list-count" aria-live="polite">Hämtar lägenheter…</p>
+        <label class="sort"><span class="visually-hidden">Sortera</span>
+          <select id="sort">
+            <option value="distance">Närmast först</option>
+            <option value="newest">Nyast först</option>
+            <option value="cost">Lägst månadskostnad</option>
+            <option value="sqm">Störst först</option>
+          </select>
+        </label>
+      </div>
+      <ol class="tickets" id="tickets"></ol>
+      <p class="list-more">
+        Fler andrahandslägenheter finns på Qasa, som inte går att bevaka härifrån.
+        <a href="https://qasa.se/se/sv/find-home/sweden/linkoping-kommun" target="_blank" rel="noopener">Sök andrahand på Qasa <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </p>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

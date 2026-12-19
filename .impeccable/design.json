@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T19:35:30.384Z",
+  "title": "Design System: Bostadsradarn",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Automat Red",
+        "canonical": "oklch(46% 0.175 20.7)",
+        "tonalRamp": [
+          "oklch(15% 0.175 20.7)",
+          "oklch(26% 0.175 20.7)",
+          "oklch(37% 0.175 20.7)",
+          "oklch(48% 0.175 20.7)",
+          "oklch(60% 0.175 20.7)",
+          "oklch(72% 0.175 20.7)",
+          "oklch(84% 0.175 20.7)",
+          "oklch(95% 0.061 20.7)"
+        ]
+      },
+      "red-deep": {
+        "role": "primary",
+        "displayName": "Deep Slot Red",
+        "canonical": "oklch(37.9% 0.144 20.2)",
+        "tonalRamp": [
+          "oklch(15% 0.144 20.2)",
+          "oklch(26% 0.144 20.2)",
+          "oklch(37% 0.144 20.2)",
+          "oklch(48% 0.144 20.2)",
+          "oklch(60% 0.144 20.2)",
+          "oklch(72% 0.144 20.2)",
+          "oklch(84% 0.144 20.2)",
+          "oklch(95% 0.05 20.2)"
+        ]
+      },
+      "red-ink": {
+        "role": "primary",
+        "displayName": "Ticket Pink",
+        "canonical": "oklch(93.6% 0.027 9)",
+        "tonalRamp": [
+          "oklch(15% 0.027 9)",
+          "oklch(26% 0.027 9)",
+          "oklch(37% 0.027 9)",
+          "oklch(48% 0.027 9)",
+          "oklch(60% 0.027 9)",
+          "oklch(72% 0.027 9)",
+          "oklch(84% 0.027 9)",
+          "oklch(95% 0.009 9)"
+        ]
+      },
+      "red-soft": {
+        "role": "primary",
+        "displayName": "Faded Pink",
+        "canonical": "oklch(86.9% 0.051 9)",
+        "tonalRamp": [
+          "oklch(15% 0.051 9)",
+          "oklch(26% 0.051 9)",
+          "oklch(37% 0.051 9)",
+          "oklch(48% 0.051 9)",
+          "oklch(60% 0.051 9)",
+          "oklch(72% 0.051 9)",
+          "oklch(84% 0.051 9)",
+          "oklch(95% 0.018 9)"
+        ]
+      },
+      "m-queue": {
+        "role": "secondary",
+        "displayName": "Queue Red",
+        "canonical": "oklch(52.5% 0.202 22.1)",
+        "tonalRamp": [
+          "oklch(15% 0.2 22.1)",
+          "oklch(26% 0.2 22.1)",
+          "oklch(37% 0.2 22.1)",
+          "oklch(48% 0.2 22.1)",
+          "oklch(60% 0.2 22.1)",
+          "oklch(72% 0.2 22.1)",
+          "oklch(84% 0.2 22.1)",
+          "oklch(95% 0.07 22.1)"
+        ]
+      },
+      "m-first": {
+        "role": "secondary",
+        "displayName": "Go Green",
+        "canonical": "oklch(50% 0.11 155.5)",
+        "tonalRamp": [
+          "oklch(15% 0.11 155.5)",
+          "oklch(26% 0.11 155.5)",
+          "oklch(37% 0.11 155.5)",
+          "oklch(48% 0.11 155.5)",
+          "oklch(60% 0.11 155.5)",
+          "oklch(72% 0.11 155.5)",
+          "oklch(84% 0.11 155.5)",
+          "oklch(95% 0.038 155.5)"
+        ]
+      },
+      "m-lottery": {
+        "role": "secondary",
+        "displayName": "Lottery Blue",
+        "canonical": "oklch(45.2% 0.142 261.5)",
+        "tonalRamp": [
+          "oklch(15% 0.142 261.5)",
+          "oklch(26% 0.142 261.5)",
+          "oklch(37% 0.142 261.5)",
+          "oklch(48% 0.142 261.5)",
+          "oklch(60% 0.142 261.5)",
+          "oklch(72% 0.142 261.5)",
+          "oklch(84% 0.142 261.5)",
+          "oklch(95% 0.05 261.5)"
+        ]
+      },
+      "m-sublet": {
+        "role": "secondary",
+        "displayName": "Sublet Amber",
+        "canonical": "oklch(55.1% 0.125 63.9)",
+        "tonalRamp": [
+          "oklch(15% 0.125 63.9)",
+          "oklch(26% 0.125 63.9)",
+          "oklch(37% 0.125 63.9)",
+          "oklch(48% 0.125 63.9)",
+          "oklch(60% 0.125 63.9)",
+          "oklch(72% 0.125 63.9)",
+          "oklch(84% 0.125 63.9)",
+          "oklch(95% 0.044 63.9)"
+        ]
+      },
+      "m-sale": {
+        "role": "secondary",
+        "displayName": "Sale Graphite",
+        "canonical": "oklch(32.5% 0.014 291.3)",
+        "tonalRamp": [
+          "oklch(15% 0.014 291.3)",
+          "oklch(26% 0.014 291.3)",
+          "oklch(37% 0.014 291.3)",
+          "oklch(48% 0.014 291.3)",
+          "oklch(60% 0.014 291.3)",
+          "oklch(72% 0.014 291.3)",
+          "oklch(84% 0.014 291.3)",
+          "oklch(95% 0.005 291.3)"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Signal Yellow",
+        "canonical": "oklch(86.7% 0.165 88.7)",
+        "tonalRamp": [
+          "oklch(15% 0.165 88.7)",
+          "oklch(26% 0.165 88.7)",
+          "oklch(37% 0.165 88.7)",
+          "oklch(48% 0.165 88.7)",
+          "oklch(60% 0.165 88.7)",
+          "oklch(72% 0.165 88.7)",
+          "oklch(84% 0.165 88.7)",
+          "oklch(95% 0.058 88.7)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Counter Ground",
+        "canonical": "oklch(94.3% 0.005 34.3)",
+        "tonalRamp": [
+          "oklch(15% 0.005 34.3)",
+          "oklch(26% 0.005 34.3)",
+          "oklch(37% 0.005 34.3)",
+          "oklch(48% 0.005 34.3)",
+          "oklch(60% 0.005 34.3)",
+          "oklch(72% 0.005 34.3)",
+          "oklch(84% 0.005 34.3)",
+          "oklch(95% 0.002 34.3)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ticket Paper",
+        "canonical": "oklch(100% 0 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26% 0 89.9)",
+          "oklch(37% 0 89.9)",
+          "oklch(48% 0 89.9)",
+          "oklch(60% 0 89.9)",
+          "oklch(72% 0 89.9)",
+          "oklch(84% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Black",
+        "canonical": "oklch(19.8% 0.01 29.1)",
+        "tonalRamp": [
+          "oklch(15% 0.01 29.1)",
+          "oklch(26% 0.01 29.1)",
+          "oklch(37% 0.01 29.1)",
+          "oklch(48% 0.01 29.1)",
+          "oklch(60% 0.01 29.1)",
+          "oklch(72% 0.01 29.1)",
+          "oklch(84% 0.01 29.1)",
+          "oklch(95% 0.004 29.1)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Print",
+        "canonical": "oklch(43.8% 0.015 30)",
+        "tonalRamp": [
+          "oklch(15% 0.015 30)",
+          "oklch(26% 0.015 30)",
+          "oklch(37% 0.015 30)",
+          "oklch(48% 0.015 30)",
+          "oklch(60% 0.015 30)",
+          "oklch(72% 0.015 30)",
+          "oklch(84% 0.015 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(87.9% 0.009 34.3)",
+        "tonalRamp": [
+          "oklch(15% 0.009 34.3)",
+          "oklch(26% 0.009 34.3)",
+          "oklch(37% 0.009 34.3)",
+          "oklch(48% 0.009 34.3)",
+          "oklch(60% 0.009 34.3)",
+          "oklch(72% 0.009 34.3)",
+          "oklch(84% 0.009 34.3)",
+          "oklch(95% 0.003 34.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Ticket Number",
+        "purpose": "Monthly cost or price on each ticket; condensed tabular numerals."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "Status page and note page titles (34-36px)."
+      },
+      "title": {
+        "displayName": "Wordmark / Section",
+        "purpose": "Brand wordmark, watch panel heading, status section headings."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Radius output, ticket distance, list count (20-26px)."
+      },
+      "band": {
+        "displayName": "Method Band",
+        "purpose": "Application method headline across the top of each ticket; sentence case, no tracking."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text on paper and on red."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, captions, facts, footer and legend (12-13.5px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-rest",
+        "value": "0 1px 2px rgb(60 20 20 / .08), 0 6px 18px -8px rgb(60 20 20 / .22)",
+        "purpose": "Map legend and status table."
+      },
+      {
+        "name": "ticket-rest",
+        "value": "drop-shadow(0 1px 1px rgb(60 20 20 / .1)) drop-shadow(0 6px 10px rgb(60 20 20 / .12))",
+        "purpose": "Filter on each ticket list item (mask-safe)."
+      },
+      {
+        "name": "ticket-lifted",
+        "value": "drop-shadow(0 2px 2px rgb(60 20 20 / .12)) drop-shadow(0 12px 16px rgb(60 20 20 / .2))",
+        "purpose": "Hovered or map-selected ticket, with translateY(-2px)."
+      },
+      {
+        "name": "pin",
+        "value": "0 1px 2px rgb(0 0 0 / .3), 0 4px 10px -4px rgb(0 0 0 / .4)",
+        "purpose": "Number pins on the map."
+      },
+      {
+        "name": "center-pin",
+        "value": "0 1px 3px rgb(0 0 0 / .35), 0 4px 10px -2px rgb(90 10 20 / .45)",
+        "purpose": "Red radar-mark center pin."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Single easing for all transitions."
+      },
+      {
+        "name": "press",
+        "value": "transform .15s",
+        "purpose": "Button press (1px down)."
+      },
+      {
+        "name": "field",
+        "value": "border-color .2s, background .2s",
+        "purpose": "Input hover and focus."
+      },
+      {
+        "name": "pin-scale",
+        "value": "transform .25s",
+        "purpose": "Active pin scales to 1.25."
+      },
+      {
+        "name": "ticket-lift",
+        "value": "transform .3s, filter .3s",
+        "purpose": "Ticket hover/active lift."
+      },
+      {
+        "name": "tear",
+        "value": ".4s, from opacity 0 translateY(-6px)",
+        "purpose": "Ticket entrance, first load only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "status-compact",
+        "value": "640px"
+      },
+      {
+        "name": "stacked",
+        "value": "1023px (max-width)"
+      },
+      {
+        "name": "three-column",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action on a red surface: start watch, back to the map.",
+      "html": "<div class=\"ds-on-red\"><button class=\"ds-btn\">Starta bevakning</button></div>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-on-red{background:var(--red);padding:22px} .ds-btn{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;appearance:none;border:0;border-radius:8px;padding:11px 16px;font-weight:700;font-size:15px;background:#fff;color:var(--red);width:100%;cursor:pointer;transition:transform .15s var(--ease),background .2s var(--ease)} .ds-btn:hover{background:var(--red-ink)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined text action on red, e.g. reset filters.",
+      "html": "<div class=\"ds-on-red\"><button class=\"ds-btn-quiet\">Återställ filter</button></div>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-on-red{background:var(--red);padding:22px} .ds-btn-quiet{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;appearance:none;border:0;background:transparent;color:var(--red-soft);padding:6px 0;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer} .ds-btn-quiet:hover{color:#fff} .ds-btn-quiet:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}"
+    },
+    {
+      "name": "Rail Input",
+      "kind": "input",
+      "refersTo": "input-rail",
+      "description": "Recessed numeric/email field on the red rail with a small pink label.",
+      "html": "<div class=\"ds-on-red\"><label class=\"ds-field\"><span>Max</span><input class=\"ds-input\" type=\"number\" placeholder=\"Ingen gräns\"></label></div>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-on-red{background:var(--red);padding:22px;font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;} .ds-field{display:grid;gap:4px;font-size:12.5px;color:var(--red-soft)} .ds-input{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:var(--red-deep);color:#fff;padding:9px 11px;font-size:15px;font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease),background .2s var(--ease)} .ds-input::placeholder{color:rgb(243 199 205 / .85)} .ds-input:hover{border-color:rgb(255 255 255 / .25)} .ds-input:focus-visible{outline:none;border-color:#fff;background:#6c0919}"
+    },
+    {
+      "name": "Rail Tabs",
+      "kind": "nav",
+      "refersTo": "tab-count",
+      "description": "Panel tabs on red; selected tab white with a 3px bottom bar; list tab carries a count pill.",
+      "html": "<nav class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Lista <span class=\"ds-count\">42</span></button><button role=\"tab\" aria-selected=\"false\">Filter</button><button role=\"tab\" aria-selected=\"false\">Bevaka</button></nav>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-tabs{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;gap:4px;padding:0 18px;background:var(--red);border-bottom:1px solid rgb(255 255 255 / .18)} .ds-tabs button{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;appearance:none;border:0;background:none;color:var(--red-soft);padding:10px 10px 12px;font-weight:600;font-size:14px;cursor:pointer;position:relative;display:inline-flex;gap:6px;align-items:center} .ds-tabs button[aria-selected=\"true\"]{color:#fff} .ds-tabs button[aria-selected=\"true\"]::after{content:\"\";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:#fff} .ds-tabs button:hover{color:#fff} .ds-tabs button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px} .ds-count{font-variant-numeric:tabular-nums;font-size:12px;background:rgb(255 255 255 / .16);border-radius:99px;padding:1px 7px}"
+    },
+    {
+      "name": "Queue Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Signature listing card: perforated top, method band as headline, cost as the big ticket number.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-ticket\" data-m=\"first\"><div class=\"ds-band\"><span>Först till kvarn</span><span class=\"ds-new\">Ny</span></div><div class=\"ds-body\"><div class=\"ds-num\">6 840<small>kr/mån</small></div><div class=\"ds-dist\"><b>1,2 km</b>från punkten</div><div class=\"ds-sub\">Hyresrätt</div></div><div class=\"ds-facts\"><span><b>2</b> rum</span><span><b>54</b> kvm</span><span>Inflyttning <b>1 feb.</b></span></div><div class=\"ds-addr\"><strong>Storgatan 12</strong><span>Innerstaden, Linköping</span></div><div class=\"ds-foot\"><span>Stångåstaden</span><a href=\"#\">Till annonsen <svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" aria-hidden=\"true\"><path d=\"M6 3H3v10h10v-3M9 2h5v5M14 2 7 9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></article></div>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-ground{background:var(--ground);padding:16px;font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);font-size:15px;line-height:1.45} .ds-ticket{--m:var(--m-queue);background:var(--paper);border-radius:4px 4px 10px 10px;-webkit-mask:radial-gradient(circle 3.2px at 6px 0,#0000 98%,#000) top left/12px 100% repeat-x;mask:radial-gradient(circle 3.2px at 6px 0,#0000 98%,#000) top left/12px 100% repeat-x;filter:drop-shadow(0 1px 1px rgb(60 20 20 / .1)) drop-shadow(0 6px 10px rgb(60 20 20 / .12));transition:transform .3s var(--ease)} .ds-ticket:hover{transform:translateY(-2px)} .ds-ticket[data-m=\"first\"]{--m:var(--m-first)} .ds-band{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 7px;background:var(--m);color:#fff;font-weight:800;font-stretch:85%;font-size:15px} .ds-new{background:var(--focus);color:var(--ink);border-radius:4px;padding:1px 6px;font-size:11.5px} .ds-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 14px 4px} .ds-num{font-size:40px;line-height:.95;font-weight:800;font-stretch:68%;letter-spacing:-.01em;font-variant-numeric:tabular-nums} .ds-num small{font-size:15px;font-weight:600;font-stretch:85%;color:var(--ink-2);margin-left:3px;letter-spacing:0} .ds-sub{font-size:13px;color:var(--ink-2)} .ds-dist{grid-row:1/span 2;grid-column:2;text-align:right;font-size:12px;color:var(--ink-2)} .ds-dist b{display:block;font-size:20px;font-weight:800;font-stretch:75%;color:var(--ink);line-height:1.1} .ds-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 14px 0;padding:9px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:13.5px;font-variant-numeric:tabular-nums} .ds-addr{padding:10px 14px 0} .ds-addr strong{display:block;font-size:15.5px;line-height:1.25} .ds-addr span{font-size:13px;color:var(--ink-2)} .ds-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 13px;font-size:12.5px;color:var(--ink-2)} .ds-foot a{display:inline-flex;align-items:center;gap:5px;color:var(--m);font-weight:700;font-size:13.5px;text-decoration:none} .ds-foot a:hover{text-decoration:underline;text-underline-offset:3px} .ds-foot a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}"
+    },
+    {
+      "name": "Map Pin",
+      "kind": "custom",
+      "refersTo": "map-pin",
+      "description": "Method-colored number tag on the map (cost in thousands); yellow ring when new.",
+      "html": "<div class=\"ds-map\"><b class=\"ds-pin\" style=\"background:var(--m-queue)\">6,8</b><b class=\"ds-pin ds-pin-new\" style=\"background:var(--m-lottery)\">4,9</b><b class=\"ds-pin\" style=\"background:var(--m-sale)\">2,4 M</b></div>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-map{display:flex;gap:18px;padding:22px;background:#dcd8d4;font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;} .ds-pin{position:relative;display:block;padding:3px 6px;border-radius:5px;color:#fff;font-weight:800;font-stretch:75%;font-size:12.5px;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgb(0 0 0 / .3),0 4px 10px -4px rgb(0 0 0 / .4);transition:transform .25s var(--ease)} .ds-pin::after{content:\"\";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:0 0 2px 0;z-index:-1} .ds-pin:hover{transform:scale(1.25)} .ds-pin-new{outline:2px solid var(--focus);outline-offset:1px}"
+    },
+    {
+      "name": "Sort Select",
+      "kind": "input",
+      "refersTo": "select-sort",
+      "description": "White select with hairline border and SVG chevron in the list header.",
+      "html": "<select class=\"ds-select\"><option>Närmast först</option><option>Nyast först</option></select>",
+      "css": ":host{--red:#a3122a;--red-deep:#7d0b1f;--red-ink:#fbe3e6;--red-soft:#f3c7cd;--ground:#efebea;--paper:#fff;--ink:#1a1413;--ink-2:#5a4f4d;--line:#ddd5d3;--focus:#ffcc33;--m-queue:#c4152f;--m-first:#1d7547;--m-lottery:#2551a3;--m-sublet:#a35f00;--m-sale:#34333b;--ease:cubic-bezier(.16,1,.3,1)} .ds-select{font-family:Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;border:1px solid var(--line);border-radius:8px;padding:7px 30px 7px 10px;background:var(--paper) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%235a4f4d' stroke-width='1.6'/%3E%3C/svg%3E\") no-repeat right 10px center;appearance:none;font-size:13.5px;color:var(--ink);cursor:pointer} .ds-select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Source health pill on the status page: ok, warn, off.",
+      "html": "<span class=\"ds-chip ds-ok\">Fungerar</span> <span class=\"ds-chip ds-warn\">Blockerar</span> <span class=\"ds-chip ds-off\">Avstängd</span>",
+      "css": ".ds-chip{font-family:Archivo,system-ui,sans-serif;display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:700} .ds-ok{background:#dff1e6;color:#145c36} .ds-warn{background:#fdecc8;color:#7a4a00} .ds-off{background:#f6d5da;color:#8a0f24}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nummerlappen",
+    "overview": "The system is a ticket dispenser. A deep machine-red shell holds the controls; white paper tickets come out of it, one per apartment. Each ticket is headed by how you apply for it (queue, first come, lottery, sublet, for sale), printed in that method's color across the top, and its big number is the monthly cost set in condensed tabular numerals. The map pin for the same apartment carries the same number in the same color, so map and list read as one object.\n\nDensity is that of a working tool: a calm desktop review with filters, map and list side by side, and a single-column stack on the phone. Black print on white paper and white print on red are the only two text situations; color beyond the shell red is reserved for the five method colors and the one yellow signal for focus and \"new\". The map itself is desaturated so that pins and the red radius circle are the only saturated things on it.",
+    "keyCharacteristics": [
+      "Red shell, white paper, black print: two surfaces, never a third gray card.",
+      "Method color is the ticket's headline band, its link color, its active outline and its map pin.",
+      "Numbers are the loudest type: Archivo at 800 weight, condensed through the width axis, tabular.",
+      "Torn-off perforated top edge on every listing ticket.",
+      "One yellow (#ffcc33 family) for everything that means \"look here\": focus ring, \"Ny\" badge, new-pin ring, validation on red."
+    ],
+    "rules": [
+      {
+        "name": "The Method Owns the Color Rule",
+        "body": "A method color appears only where it identifies that listing's application method: band, link, active outline, pin, legend dot. It is never used as a generic accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Signal Rule",
+        "body": "Yellow means \"look here\" and nothing else: focus, new, invalid. Do not introduce a second highlight color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Surfaces Rule",
+        "body": "Text sits either on red (pink/white print) or on white paper (black print). Ground is only a backdrop; it never carries a content card of its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamped Numeral Rule",
+        "body": "Any figure the user compares (cost, price, distance, count, radius) is Archivo 800, condensed, `tabular-nums`. Prose never gets the condensed width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels and bands are sentence case without letter-spacing. Swedish copy is shown as written (\"Ny sedan förra besöket\", \"Till annonsen\").",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Shadows on paper are diffuse and red-brown tinted; no hard offset shadows, no black glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do headline every listing with how you apply, in its method color band; the method is never a footnote.",
+      "Do set every compared figure in Archivo 800, condensed (68–75% width), `tabular-nums`, and keep units small and in Faded Print.",
+      "Do keep pin and ticket in lockstep: same method color, same number, selecting one highlights the other.",
+      "Do use Signal Yellow for focus, new and invalid states only, with the 3px / 2px-offset focus ring outside the rail.",
+      "Do carry ticket shadows as `drop-shadow` on the list item so the perforated mask stays intact.",
+      "Do honor `prefers-reduced-motion`: all animation and transition is removed. Motion otherwise uses `cubic-bezier(.16, 1, .3, 1)` at 0.15–0.4s.",
+      "Do use inline SVG line icons (16px viewBox, 1.8px stroke, round caps) and the three-ring radar mark for the brand."
+    ],
+    "donts": [
+      "Don't use a method color as decoration or a generic accent; it always names a method.",
+      "Don't put content on the Counter Ground directly as a gray card; content is either on red or on white paper.",
+      "Don't introduce uppercase tracked labels; bands and labels stay sentence case with no letter-spacing.",
+      "Don't use hard offset or black glow shadows on paper.",
+      "Don't saturate the base map; tiles stay filtered gray so the pins and circle carry the color.",
+      "Don't use text glyphs (arrows, bullets-as-icons) for icons in the web UI."
+    ]
+  }
+}

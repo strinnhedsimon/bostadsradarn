@@ -1,0 +1,20 @@
+name = "lagenhetsbevakning"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/bekrafta", "/avregistrera"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bevakning"
+# Ersätts med id:t du får av `npx wrangler d1 create bevakning` (se README).
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# Webbplatsens publika adress, används i länkar i mejlen.
+SITE_URL = "http://localhost:8787"
+# MAIL_FROM och BREVO_API_KEY läggs in som hemligheter (se README), inte här,
+# så att din mejladress inte hamnar i det publika repot.
