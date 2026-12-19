@@ -69,6 +69,15 @@
           </div>
         </fieldset>
 
+        <fieldset class="group">
+          <legend class="group-h">Inflyttning</legend>
+          <div class="pair dates">
+            <label><span>Tidigast</span><input type="date" id="moveFrom"></label>
+            <label><span>Senast</span><input type="date" id="moveTo"></label>
+          </div>
+          <label class="check small"><input type="checkbox" id="moveNoDate" checked><span>Visa även annonser utan datum</span></label>
+        </fieldset>
+
         <div class="group">
           <label class="group-h" for="maxPrice">Max pris, bostadsrätt</label>
           <input type="number" inputmode="numeric" min="0" step="50000" id="maxPrice" placeholder="Ingen gräns">

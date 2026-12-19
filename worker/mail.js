@@ -12,6 +12,23 @@ function km(aLat, aLng, bLat, bLng) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// Inflyttning som 'ÅÅÅÅ-MM-DD'. "Omgående" och passerade datum räknas som idag.
+// Klarar ISO-datum och svensk text som "1 mars, 2027" eller "19 dec. 2026".
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+export function moveInDate(v, today = new Date().toISOString().slice(0, 10)) {
+  if (!v) return null;
+  const s = String(v).trim().toLowerCase();
+  let d = null;
+  if (/omgående|snarast|direkt/.test(s)) d = today;
+  else if (/^\d{4}-\d{2}-\d{2}/.test(s)) d = s.slice(0, 10);
+  else {
+    const m = /(\d{1,2})\s+([a-zåäö]+)\.?,?\s+(\d{4})/.exec(s);
+    const mi = m ? MONTHS.indexOf(m[2].slice(0, 3)) : -1;
+    if (mi >= 0) d = `${m[3]}-${String(mi + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  return d && d < today ? today : d;
+}
+
 export function matches(l, c) {
   if (l.lat == null || l.lng == null) return false;
   if (km(c.lat, c.lng, l.lat, l.lng) > c.radiusKm) return false;
@@ -24,6 +41,12 @@ export function matches(l, c) {
   if (c.maxSqm && (l.sqm == null || l.sqm > c.maxSqm)) return false;
   if (c.minRooms && (l.rooms == null || l.rooms < c.minRooms)) return false;
   if (c.maxRooms && (l.rooms == null || l.rooms > c.maxRooms)) return false;
+  if (c.moveFrom || c.moveTo) {
+    const d = moveInDate(l.move_in);
+    if (!d) return c.moveNoDate !== false;
+    if (c.moveFrom && d < c.moveFrom) return false;
+    if (c.moveTo && d > c.moveTo) return false;
+  }
   return true;
 }
 
@@ -37,6 +60,10 @@ export function validCriteria(c) {
     kinds: Array.isArray(c.kinds) ? c.kinds.filter((k) => ['hyresratt', 'student', 'bostadsratt'].includes(k)) : undefined,
   };
   for (const k of ['minCost', 'maxCost', 'maxPrice', 'minSqm', 'maxSqm', 'minRooms', 'maxRooms']) out[k] = n(c[k], 0, 1e9);
+  const date = (v) => (v === undefined || v === null || v === '' ? undefined : /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : NaN);
+  out.moveFrom = date(c.moveFrom);
+  out.moveTo = date(c.moveTo);
+  if (out.moveFrom || out.moveTo) out.moveNoDate = c.moveNoDate !== false;
   if ([out.lat, out.lng, out.radiusKm].some((v) => !Number.isFinite(v))) return null;
   if (Object.values(out).some((v) => Number.isNaN(v))) return null;
   if (!out.kinds?.length) return null;
@@ -69,7 +96,14 @@ export function describeCriteria(c) {
   if (c.maxPrice) parts.push(`pris högst ${kr(c.maxPrice)} kr`);
   if (c.minSqm || c.maxSqm) parts.push(`${c.minSqm ?? 0}–${c.maxSqm ?? '∞'} kvm`);
   if (c.minRooms || c.maxRooms) parts.push(`${c.minRooms ?? 1}–${c.maxRooms ?? '∞'} rum`);
+  if (c.moveFrom || c.moveTo) parts.push(moveText(c));
   return parts.join(' · ');
+}
+
+const dayText = (d) => new Date(d + 'T12:00').toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', year: 'numeric' });
+export function moveText(c) {
+  const range = c.moveFrom && c.moveTo ? `inflytt ${dayText(c.moveFrom)}–${dayText(c.moveTo)}` : c.moveFrom ? `inflytt tidigast ${dayText(c.moveFrom)}` : `inflytt senast ${dayText(c.moveTo)}`;
+  return range + (c.moveNoDate === false ? '' : ' (eller okänt datum)');
 }
 
 function factsText(l) {
